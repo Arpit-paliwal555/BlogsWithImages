@@ -1,6 +1,7 @@
 import type { FunctionComponent } from "react";
 import { Link } from "react-router-dom";
 import type { IBlogpost } from "../interfaces/IBlogPost";
+import { useTheme } from "../context/ThemeContext";
 
 
  
@@ -8,6 +9,8 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
     const {title, description, publishedAt} = props;
     const {imageUrl} = props;
     const {user} = props;
+    const { theme } = useTheme();
+    const isDark = theme === "dark";
     const date = new Date(publishedAt);
     const prettyDate = date.toLocaleDateString(undefined, {
         month: "short",
@@ -22,15 +25,15 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
         // Container: borderless, subtle divider, smooth hover bg
         "w-full px-4 py-3",
         "transition-colors duration-200",
-        "hover:bg-slate-800/40", // for dark themes; change to slate-100 for light
-        "border-b border-white/10 last:border-b-0", // like Twitter list divider
+        isDark ? "hover:bg-slate-800/40 border-white/10" : "hover:bg-slate-100 border-zinc-200",
+        "border-b last:border-b-0",
         "rounded-none", // tweets aren't cardy; remove big rounding
       ].join(" ")}
     >
       {/* Header row: avatar, name/handle, timestamp */}
       <header className="flex items-start gap-3">
         {/* Avatar (fallback to first letter if no avatar) */}
-        <div className="h-10 w-10 shrink-0 rounded-full bg-white/10 overflow-hidden grid place-items-center text-sm font-semibold">
+        <div className={`h-10 w-10 shrink-0 rounded-full overflow-hidden grid place-items-center text-sm font-semibold ${isDark ? "bg-white/10" : "bg-zinc-200"}`}>
             <span className="uppercase">{user?.username?.[0] ?? "U"}</span>
         </div>
 
@@ -38,8 +41,8 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
           {/* Name + handle + dot + time */}
           <div className="flex items-center gap-1 text-sm">
             <span className="font-semibold truncate">{user?.username}</span>
-            <span className="text-white/40">·</span>
-            <time className="text-white/60">{prettyDate}</time>
+            <span className={isDark ? "text-white/40" : "text-zinc-400"}>·</span>
+            <time className={isDark ? "text-white/60" : "text-zinc-500"}>{prettyDate}</time>
           </div>
 
           {/* Title as link‑like accent */}
@@ -50,13 +53,13 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
           </h2>
 
           {/* Body/description — tweet text style */}
-          <p className="mt-1 text-[15px] leading-6 text-white/90">
+          <p className={`mt-1 text-[15px] leading-6 ${isDark ? "text-white/90" : "text-zinc-700"}`}>
             {description}
           </p>
 
           {/* Media (optional) */}
           {imageUrl && (
-            <div className="mt-3 overflow-hidden rounded-2xl border border-white/10">
+            <div className={`mt-3 overflow-hidden rounded-2xl border ${isDark ? "border-white/10" : "border-zinc-200"}`}>
               <img
                 src={`${import.meta.env.VITE_BACKEND_URL}${imageUrl}`}
                 alt={title}
@@ -67,7 +70,7 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
           )}
 
           {/* Footer: lightweight meta/actions row (optional) */}
-          <div className="mt-3 flex items-center gap-4 text-sm text-white/60">
+          <div className={`mt-3 flex items-center gap-4 text-sm ${isDark ? "text-white/60" : "text-zinc-500"}`}>
             <Link
               to={`/blogs/${props.id}`}
               className="hover:text-twitter transition-colors underline decoration-transparent hover:decoration-twitter underline-offset-4"
@@ -75,7 +78,7 @@ const BlogCard: FunctionComponent<IBlogpost> = (props:IBlogpost) => {
             >
               Read more
             </Link>
-            <span className="text-white/30">·</span>
+            <span className={isDark ? "text-white/30" : "text-zinc-300"}>·</span>
             <span className="truncate">By {user?.username}</span>
           </div>
         </div>

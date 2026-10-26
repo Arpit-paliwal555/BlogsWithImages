@@ -101,7 +101,7 @@ const BlogList: FunctionComponent<BlogListProps> = ({ list=[] }) => {
         <select
           value={sortFields}
           onChange={onSortFieldChange}
-          className="select select-bordered bg-[#1c2028]"
+          className="select select-bordered border-[var(--surface-border)] bg-[var(--surface)]"
           aria-label="Sort field"
         >
           <option value="publishedAt">Published date</option>
@@ -115,7 +115,7 @@ const BlogList: FunctionComponent<BlogListProps> = ({ list=[] }) => {
         <select
           value={sortOrder}
           onChange={onSortOrderChange}
-          className="select select-bordered bg-[#1c2028]"
+          className="select select-bordered border-[var(--surface-border)] bg-[var(--surface)]"
           aria-label="Sort order"
         >
           <option value="asc">Asc</option>

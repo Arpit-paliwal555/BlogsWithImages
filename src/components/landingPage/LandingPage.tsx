@@ -1,13 +1,15 @@
 import BlurText from "./BlurText";
 import Navbar from "../Navbar";
+import { useTheme } from "../../context/ThemeContext";
 
 const LandingPage = () => {
+  const { theme } = useTheme();
   const handleAnimationComplete = () => {
     console.log('Animation completed!');
   };
 
   return (
-    <div className="min-h-svh bg-[#1c2028] text-white">
+    <div className={`min-h-svh ${theme === "dark" ? "bg-[#1c2028] text-white" : "bg-slate-50 text-zinc-900"}`}>
       <Navbar landingPage />
       <BlurText
         text="Write your story!"

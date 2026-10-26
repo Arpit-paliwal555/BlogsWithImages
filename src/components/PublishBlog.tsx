@@ -70,7 +70,7 @@ export default function CreateBlog() {
         }}
       >
         {({ isSubmitting, setFieldValue, touched, errors }) => (
-          <Form className="w-full max-w-md p-6 rounded-xl shadow-lg space-y-6">
+          <Form className="w-full max-w-md rounded-xl bg-[var(--surface)] p-6 shadow-lg space-y-6">
             <h1 className="text-2xl font-bold text-center">Publish Blog</h1>
             <div>
               <input
