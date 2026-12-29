@@ -4,7 +4,7 @@ import { ThemeContext, type Theme } from "./ThemeContext";
 export function ThemeProvider({ children }: PropsWithChildren) {
   const [theme, setTheme] = useState<Theme>(() => {
     const storedTheme = localStorage.getItem("theme");
-    return storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
+    return storedTheme === "light" || storedTheme === "dark" ? storedTheme : "light";
   });
 
   useEffect(() => {

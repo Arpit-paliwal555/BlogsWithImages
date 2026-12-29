@@ -1,4 +1,4 @@
-import { type FunctionComponent } from "react";
+﻿import { type FunctionComponent } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -21,8 +21,8 @@ const LoginForm: FunctionComponent<LoginFormProps> = () => {
     }
     const { setUser } = auth;
     return (
-        <div className="border-2 h-screen mt-0.5 p-2 flex flex-col items-center justify-center">
-            <div className="w-2xs">
+        <div className="auth">
+            <div className="panel">
                 <h1 className="text-bold text-2xl text-center">Log In</h1>
                 <Formik
                     initialValues={{

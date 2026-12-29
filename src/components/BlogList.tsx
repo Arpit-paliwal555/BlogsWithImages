@@ -1,4 +1,4 @@
-import React, {
+﻿import React, {
   useCallback,
   useEffect,
   useMemo,
@@ -95,7 +95,7 @@ const BlogList: FunctionComponent<BlogListProps> = ({ list=[] }) => {
         className="p-2 border-2 rounded-xl w-full sm:w-1/3"
         aria-label="Search blog posts"
       />
-      <div className="flex gap-2 p-2 rounded-xl">
+      <div className="flex flex-wrap justify-center gap-2 rounded-xl">
         <label className="flex items-center gap-2 p-1">
         <span className="text-sm">Sort By</span>
         <select
@@ -119,7 +119,7 @@ const BlogList: FunctionComponent<BlogListProps> = ({ list=[] }) => {
           aria-label="Sort order"
         >
           <option value="asc">Asc</option>
-          <option value="dec">Desc</option>
+          <option value="dsc">Desc</option>
         </select>
         </label>
       </div>

@@ -1,4 +1,4 @@
-import BlogList from './BlogList'
+﻿import BlogList from './BlogList'
 import type { IBlogpost } from '../interfaces/IBlogPost'
 import { useEffect, useState } from 'react'
 import { blogService } from '../services/blogs.service'
@@ -27,19 +27,11 @@ export const Home = () => {
       }, []);
 
       
-    // Optional: only render BlogList when we know list is an array
-    if (loading) return <div className="mt-2">Loading…</div>;
-    if (error) return <div className="mt-2 text-red-600">Failed to load blogs, login required.</div>;
-
-    return (
-      <div className='mt-2'>
-        {loading ? (
-          <p>Loading...</p>
-        ) : error ? (
-          <p className="text-red-600">{error instanceof Error ? error.message : String(error)}</p>
-        ) : (
-          <BlogList list={list} />
-        )}
-      </div>
-    );
+        return <main className="feed">
+      <h1>Explore stories</h1>
+      {loading ? <p className="text-center">Loading stories…</p> : error ?
+        <div className="text-center" role="alert">Couldn’t load stories. <a className="underline" href="/home">Try again</a> or <a className="underline" href="/login">sign in</a>.</div>
+        : <BlogList list={list}/>}
+    </main>
 }
+

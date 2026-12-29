@@ -1,4 +1,4 @@
-import { type FunctionComponent } from "react";
+﻿import { type FunctionComponent } from "react";
 import { useFormik, type FormikHelpers } from "formik";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -63,8 +63,8 @@ const SignupForm: FunctionComponent<SignupFormProps> = () => {
     !!(formik.touched[name] && formik.errors[name]);
 
   return (
-    <div className="border-2 h-screen mt-0.5 p-2 flex flex-col items-center justify-center">
-      <div className="w-2xs">
+    <div className="auth">
+      <div className="panel">
         <h1 className="font-bold text-2xl text-center">Sign Up</h1>
 
         <form onSubmit={formik.handleSubmit} className="flex flex-col gap-1 mt-4">

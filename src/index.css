@@ -1,44 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
+﻿@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource/caveat";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-.dancing-script {
-  font-family: "Dancing Script", cursive;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-html,
-body {
-  min-height: 100%;
-  background-color: var(--page-background);
-  color: var(--page-foreground);
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-:root {
-  color-scheme: dark;
-  --page-background: #1c2028;
-  --page-foreground: #f4f4f5;
-  --surface: #242a34;
-  --surface-border: rgb(255 255 255 / 12%);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --page-background: #f8fafc;
-  --page-foreground: #18181b;
-  --surface: #ffffff;
-  --surface-border: #d4d4d8;
-}
-
-input,
-select,
-textarea {
-  color: var(--page-foreground);
-  background-color: var(--surface);
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: color-mix(in srgb, var(--page-foreground) 55%, transparent);
-}
